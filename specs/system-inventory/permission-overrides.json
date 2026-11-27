@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "permission_overrides": [
+    {
+      "surface_id": "frontend_call:GET:/evaluaciones/{id}/reparto:frontend/src/modules/evaluaciones/scoreApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "El transporte se usa desde el diálogo privado de reparto con identidad/rol y lectura/edición comprobados; no incluye permisos como constantes del cliente HTTP. El servidor vuelve a autorizar propietario y permisos.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/292",
+      "evidence": ["frontend/src/modules/evaluaciones/components/EvaluationScoreDialog.test.tsx", "backend/tests/integration/test_score_allocation_operations.py"]
+    },
+    {
+      "surface_id": "frontend_call:PUT:/evaluaciones/{id}/reparto:frontend/src/modules/evaluaciones/scoreApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Guardado privado desde el editor común, aislado por actor y permisos; comprobación de rol/gestión/lectura/edición y versión en el servidor. El módulo HTTP no es un control de acceso.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/292",
+      "evidence": ["frontend/src/modules/evaluaciones/components/EvaluationScoreDialog.test.tsx", "backend/tests/integration/test_score_allocation_operations.py"]
+    },
+    {
+      "surface_id": "frontend_call:POST:/evaluaciones/{id}/reparto/notas/previsualizar:frontend/src/modules/evaluaciones/scoreApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "La vista previa exige además grading.read y descarta respuestas al revocarse o cambiar la cuenta; servidor comprueba gestión y ambos permisos de lectura. No se ofrecen notas a estudiantes.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/292",
+      "evidence": ["frontend/src/modules/evaluaciones/components/EvaluationScoreDialog.test.tsx", "backend/tests/integration/test_score_allocation_operations.py"]
+    },
+    {
+      "surface_id": "frontend_call:POST:/evaluaciones/{id}/reparto/notas/aplicar:frontend/src/modules/evaluaciones/scoreApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Confirmación explícita de un docente/administrador gestionable con grading.grade; el backend revalida permisos, fingerprints y solicitud idempotente antes de cada aplicación. No es una ruta estudiantil.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/292",
+      "evidence": ["frontend/src/modules/evaluaciones/components/EvaluationScoreDialog.test.tsx", "backend/tests/integration/test_score_allocation_operations.py"]
+    },
+    {
+      "surface_id": "frontend_call:GET:/evaluaciones/{id}/reparto/notas/operaciones/{requestId}:frontend/src/modules/evaluaciones/scoreApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Recuperación privada de la misma confirmación para el actor con gestión y permisos de notas; backend filtra por evaluación y solicitante. El cliente descarta respuestas tardías y no comparte recibos entre cuentas.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/292",
+      "evidence": ["frontend/src/modules/evaluaciones/components/EvaluationScoreDialog.test.tsx", "backend/tests/integration/test_score_allocation_operations.py"]
+    },
+    {
+      "surface_id": "backend:GET:/evaluaciones/{evaluacion_id}/ultima-copia",
+      "actors": ["admin", "profesor"],
+      "reason": "Exige simultáneamente evaluations.read y evaluations.create, además de gestión de fuente y destino. La extracción estática une actores de cada permiso y no representa su intersección.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/270",
+      "evidence": ["backend/tests/integration/test_evaluation_copy.py"]
+    },
+    {
+      "surface_id": "backend:GET:/evaluaciones/copias/{job_id}",
+      "actors": ["admin", "profesor"],
+      "reason": "Requiere lectura y creación, identidad del solicitante y gestión del destino. El alumno no obtiene estado privado pese a tener lectura de evaluaciones.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/270",
+      "evidence": ["backend/tests/integration/test_evaluation_copy.py"]
+    },
+    {
+      "surface_id": "backend:POST:/evaluaciones/{evaluacion_id}/copiar",
+      "actors": ["admin", "profesor"],
+      "reason": "Lectura y creación son acumulativas; ambos extremos deben ser gestionables y del mismo propietario. El contrato de alumno está denegado y no se copian datos académicos.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/270",
+      "evidence": ["backend/tests/integration/test_evaluation_copy.py"]
+    },
+    {
+      "surface_id": "backend:GET:/biblioteca-motivos",
+      "actors": [
+        "admin",
+        "profesor"
+      ],
+      "reason": "El catálogo de selección exige sesión y rol docente o administrador; estudiantes y anónimos están denegados.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/259",
+      "evidence": [
+        "backend/tests/integration/test_motif_library_permissions.py",
+        "frontend/e2e/motif-editors.spec.ts"
+      ]
+    },
+    {
+      "surface_id": "backend:GET:/biblioteca-motivos/colecciones",
+      "actors": [
+        "admin",
+        "profesor"
+      ],
+      "reason": "La dependencia de selección valida explícitamente roles docentes; no contiene documentos o datos de alumnos.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/259",
+      "evidence": [
+        "backend/tests/integration/test_motif_library_permissions.py",
+        "frontend/e2e/motif-editors.spec.ts"
+      ]
+    },
+    {
+      "surface_id": "backend:GET:/biblioteca-motivos/archivos/{motif_id}/{variant}/{digest}",
+      "actors": [
+        "public"
+      ],
+      "reason": "Arte estático curado público por diseño; ID, variante, digest, raíz interna e integridad son comprobados. No sirve imágenes privadas.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/259",
+      "evidence": [
+        "backend/tests/integration/test_motif_library_permissions.py",
+        "frontend/e2e/motif-editors.spec.ts"
+      ]
+    },
+    {
+      "surface_id": "frontend_call:GET:/biblioteca-motivos:frontend/src/modules/motif_library/api.ts",
+      "actors": [
+        "admin",
+        "profesor"
+      ],
+      "reason": "Selector compartido de los tres editores docentes; las imágenes estáticas públicas se sirven por ruta separada.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/259",
+      "evidence": [
+        "backend/tests/integration/test_motif_library_permissions.py",
+        "frontend/e2e/motif-editors.spec.ts"
+      ]
+    },
+    {
+      "surface_id": "frontend_call:GET:/biblioteca-motivos/colecciones:frontend/src/modules/motif_library/api.ts",
+      "actors": [
+        "admin",
+        "profesor"
+      ],
+      "reason": "Consulta de colecciones desde contextos de edición docente; el backend vuelve a validar el rol.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/259",
+      "evidence": [
+        "backend/tests/integration/test_motif_library_permissions.py",
+        "frontend/e2e/motif-editors.spec.ts"
+      ]
+    },
+    {
+      "surface_id": "backend:POST:/evaluaciones/recursos/estructurado",
+      "actors": ["admin", "profesor"],
+      "reason": "_proposal_scope exige evaluations.create/update y gestión de la materia/evaluación; no basta estar autenticado.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["backend/tests/integration/test_evaluation_visual_permissions.py"]
+    },
+    {
+      "surface_id": "backend:POST:/evaluaciones/recursos/recortar",
+      "actors": ["admin", "profesor"],
+      "reason": "_proposal_scope comprueba gestión y el recorte exige recurso del mismo ámbito; no es contenido público.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["backend/tests/integration/test_evaluation_visual_permissions.py"]
+    },
+    {
+      "surface_id": "backend:POST:/evaluaciones/recursos/generar",
+      "actors": ["admin", "profesor"],
+      "reason": "La ruta y el worker comprueban permiso de edición/creación y gestión de materia antes de inferir.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["backend/tests/integration/test_evaluation_visual_permissions.py", "backend/tests/unit/test_evaluation_visual_generation.py"]
+    },
+    {
+      "surface_id": "frontend_call:POST:/evaluaciones/recursos/estructurado:frontend/src/modules/evaluaciones/visualApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Cliente del editor docente habilitado por permisos/capacidades; /recursos/ no designa aquí el reproductor estudiante.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["frontend/src/modules/evaluaciones/components/QuestionVisualEditor.test.tsx", "backend/tests/integration/test_evaluation_visual_permissions.py"]
+    },
+    {
+      "surface_id": "frontend_call:POST:/evaluaciones/recursos/recortar:frontend/src/modules/evaluaciones/visualApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Solo el editor docente de material privado usa este cliente; el servidor vuelve a comprobar propiedad.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["backend/tests/integration/test_evaluation_visual_permissions.py"]
+    },
+    {
+      "surface_id": "frontend_call:POST:/evaluaciones/recursos/generar:frontend/src/modules/evaluaciones/visualApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Propuestas opcionales del editor docente, no generación desde el flujo estudiante.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["frontend/src/modules/evaluaciones/components/QuestionVisualEditor.test.tsx", "frontend/e2e/mock/evaluation-visuals.mock.spec.ts"]
+    },
+    {
+      "surface_id": "frontend_call:GET:/evaluaciones/recursos/{id}/propuesta:frontend/src/modules/evaluaciones/visualApi.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "Vista previa privada del editor; el estudiante recibe únicamente recursos publicables por otra ruta.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/211",
+      "evidence": ["backend/tests/integration/test_evaluation_visual_permissions.py", "frontend/e2e/mock/evaluation-visuals.mock.spec.ts"]
+    },
+    {
+      "surface_id": "backend:GET:/evaluaciones/{evaluacion_id}/pdf",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "La autorización compartida exige evaluations.read y ensure_can_read_evaluation; el solucionario solo admite propietario docente o administrador autorizado.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/169",
+      "evidence": ["backend/tests/unit/test_evaluation_exports.py"]
+    },
+    {
+      "surface_id": "backend:GET:/evaluaciones/{evaluacion_id}/docx",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "La exportación reutiliza la autorización de lectura y propiedad de PDF; matrícula y publicación siguen validadas por el servicio y soluciones denegadas a estudiante o docente ajeno.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/169",
+      "evidence": ["backend/tests/unit/test_evaluation_exports.py"]
+    },
+    {
+      "surface_id": "backend:GET:/herramientas/materias/{materia_id}/recursos",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "El servicio valida gestión docente o matrícula activa y filtra recursos publicados para estudiantes.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_authorization_contracts.py"]
+    },
+    {
+      "surface_id": "backend:GET:/herramientas/{material_id}",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "El servicio limita profesor y administrador por autor, y estudiante por publicación, asignación y matrícula.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_authorization_contracts.py"]
+    },
+    {
+      "surface_id": "backend:GET:/materias/{materia_id}/asistencia",
+      "actors": ["admin", "profesor"],
+      "reason": "El router delega en ensure_can_manage_materia antes de consultar registros.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_authorization_contracts.py"]
+    },
+    {
+      "surface_id": "backend:GET:/materias/{materia_id}/dba",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "El router delega lectura de materia; estudiante requiere matrícula activa y los actores docentes conservan su ámbito.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_authorization_contracts.py"]
+    },
+    {
+      "surface_id": "backend:GET:/presentaciones",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "El servicio lista todo para admin, solo propias para profesor y solo publicadas de matrículas activas para estudiante.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_presentaciones_router.py"]
+    },
+    {
+      "surface_id": "backend:GET:/presentaciones/{presentacion_id}/estado",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "La ruta exige ensure_can_read_presentacion antes de construir el estado.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_presentaciones_router.py"]
+    },
+    {
+      "surface_id": "backend:GET:/presentaciones/{presentacion_id}/preview",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "La ruta exige ensure_can_read_presentacion antes de construir la vista previa.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_presentaciones_router.py"]
+    },
+    {
+      "surface_id": "backend:POST:/analytics/evento",
+      "actors": ["admin", "estudiante", "profesor"],
+      "reason": "El catálogo cerrado autoriza eventos por rol y deriva identidad de la sesión antes de persistir.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": [
+        "backend/tests/unit/test_analytics_events.py",
+        "frontend/src/lib/analytics.test.ts"
+      ]
+    },
+    {
+      "surface_id": "backend:PUT:/materias/{materia_id}/asistencia",
+      "actors": ["admin", "profesor"],
+      "reason": "El router delega en ensure_can_manage_materia antes de guardar y las denegaciones no escriben.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_authorization_contracts.py"]
+    },
+    {
+      "surface_id": "frontend_call:PATCH:/incidencias/{incidenciaId}/resolver:frontend/src/modules/calificaciones/api.ts",
+      "actors": ["admin", "profesor"],
+      "reason": "La llamada pertenece al workspace docente; el estudiante crea o consulta su solicitud por endpoints separados.",
+      "issue_url": "https://github.com/Andres-back/Calificator/issues/17",
+      "evidence": ["backend/tests/unit/test_student_review_request.py"]
+    }
+  ]
+}

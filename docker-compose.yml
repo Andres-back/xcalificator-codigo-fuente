@@ -1,0 +1,355 @@
+x-backend-build: &backend-build
+  context: ./backend
+  args:
+    APP_UID: ${APP_UID:-1000}
+    APP_GID: ${APP_GID:-1000}
+
+services:
+  storage-init:
+    build: *backend-build
+    user: "0:0"
+    environment:
+      APP_UID: ${APP_UID:-1000}
+      APP_GID: ${APP_GID:-1000}
+    command:
+      - sh
+      - -c
+      - "mkdir -p /app/uploads/presentaciones && chown -R $${APP_UID}:$${APP_GID} /app/uploads/presentaciones && chmod -R u+rwX,g+rwX /app/uploads/presentaciones"
+    volumes:
+      - ./uploads:/app/uploads
+    restart: "no"
+
+
+  migrate:
+    build: *backend-build
+    command: alembic upgrade head
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  backend:
+    build: *backend-build
+    command: >-
+      gunicorn app.main:app
+      -k uvicorn.workers.UvicornWorker
+      -w ${BACKEND_WORKERS:-2}
+      -b 0.0.0.0:8000
+      --access-logfile -
+      --error-logfile -
+    env_file:
+      - .env
+    environment:
+      FORWARDED_ALLOW_IPS: "*"
+    networks:
+      default:
+        aliases:
+          - xcalificator_backend
+    volumes:
+      - ./uploads:/app/uploads
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  worker:
+    build: *backend-build
+    command: celery -A app.workers.worker.celery_app worker --loglevel=info -Q default,celery --concurrency=${CELERY_DEFAULT_CONCURRENCY:-1} -n default@%h
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "celery -A app.workers.worker.celery_app inspect ping --destination default@$$HOSTNAME --timeout=5 | grep -q pong"
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 45s
+    restart: unless-stopped
+
+  worker-grading:
+    build: *backend-build
+    command: celery -A app.workers.worker.celery_app worker --loglevel=info -Q grading --concurrency=${CELERY_GRADING_CONCURRENCY:-4} -n grading@%h
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "celery -A app.workers.worker.celery_app inspect ping --destination grading@$$HOSTNAME --timeout=5 | grep -q pong"
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 45s
+    restart: unless-stopped
+
+  worker-digitalization:
+    build: *backend-build
+    command: celery -A app.workers.worker.celery_app worker --loglevel=info -Q digitalization --concurrency=${CELERY_DIGITALIZATION_CONCURRENCY:-1} -n digitalization@%h
+    env_file:
+      - .env
+    networks:
+      - default
+      - document-rendering
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "celery -A app.workers.worker.celery_app inspect ping --destination digitalization@$$HOSTNAME --timeout=5 | grep -q pong"
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 45s
+    restart: unless-stopped
+
+  document-renderer:
+    build:
+      context: .
+      dockerfile: document-renderer/Dockerfile
+    image: xcalificator-document-renderer:local
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: "1.0"
+    mem_limit: 768m
+    pids_limit: 128
+    networks:
+      - document-rendering
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  worker-presentations:
+    build: *backend-build
+    command: celery -A app.workers.worker.celery_app worker --loglevel=info -Q presentations --concurrency=${CELERY_PRESENTATIONS_CONCURRENCY:-1} -n presentations@%h
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "celery -A app.workers.worker.celery_app inspect ping --destination presentations@$$HOSTNAME --timeout=5 | grep -q pong"
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 45s
+    restart: unless-stopped
+
+  worker-feedback:
+    build: *backend-build
+    command: celery -A app.workers.worker.celery_app worker --loglevel=info -Q feedback --concurrency=1 -n feedback@%h
+    env_file:
+      - .env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "celery -A app.workers.worker.celery_app inspect ping --destination feedback@$$HOSTNAME --timeout=5 | grep -q pong"
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 45s
+    restart: unless-stopped
+
+  beat:
+    build: *backend-build
+    command: celery -A app.workers.worker.celery_app beat --loglevel=info
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      storage-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg16@sha256:131dcf7ff6a900545df8e7e092c270aa8c6db2f2c818e408cb45ec21316b74e6
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-xcalificator_db}
+      POSTGRES_USER: ${POSTGRES_USER:-xcalificator}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - "${REDIS_PASSWORD:?REDIS_PASSWORD is required}"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    volumes:
+      - redisdata:/data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest@sha256:d00473cb58f0082c07cd6ed0d326a8a86f443ab69c51f8fc2b1a41687d45c661
+    cpus: "2.0"
+    mem_limit: 3g
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+
+  ollama-model-init:
+    image: ollama/ollama:latest@sha256:d00473cb58f0082c07cd6ed0d326a8a86f443ab69c51f8fc2b1a41687d45c661
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${EMBEDDING_MODEL:-qwen3-embedding:0.6b}"]
+    volumes:
+      - ollama_data:/root/.ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  ollama-model-warmup:
+    build: *backend-build
+    environment:
+      OLLAMA_ENDPOINT: http://ollama:11434
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-qwen3-embedding:0.6b}
+    command:
+      - python
+      - -c
+      - >-
+        import json, os, urllib.request;
+        endpoint = os.environ['OLLAMA_ENDPOINT'].rstrip('/') + '/api/embed';
+        payload = json.dumps({'model': os.environ['EMBEDDING_MODEL'], 'input': 'XCalificator listo para recuperar criterios de aprendizaje.', 'keep_alive': -1}).encode();
+        request = urllib.request.Request(endpoint, data=payload, headers={'Content-Type': 'application/json'});
+        urllib.request.urlopen(request, timeout=120).read()
+    depends_on:
+      ollama-model-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  nginx:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: xcalificator-web:2026-07
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-_}
+    ports:
+      - "${HTTP_BIND_ADDRESS:-0.0.0.0}:${HTTP_PORT:-80}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    profiles:
+      - production
+
+networks:
+  document-rendering:
+    internal: true
+
+volumes:
+  pgdata:
+  redisdata:
+  ollama_data:
