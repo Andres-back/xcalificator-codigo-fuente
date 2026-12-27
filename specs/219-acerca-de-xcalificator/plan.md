@@ -13,6 +13,7 @@ Incorporar el contexto académico en `/acerca-de` y añadir el enlace a la porta
 | Interfaz | React, TypeScript y clases de Tailwind existentes en la portada. |
 | Recursos | Dos PNG con dimensiones y texto alternativo, servidos por la misma aplicación y cargados al acercarse a la sección. |
 | Persistencia | Contenido estático del frontend. |
+| Dependencias | Actualizar Axios, KaTeX, parse5 y React Router para resolver los hallazgos de producción. Usar una sola versión de KaTeX en el renderizado de Markdown y actualizar jsdom, Vite y Vitest para corregir los hallazgos de desarrollo. |
 | Pruebas | Prueba de regresión en Vitest, compilación, lint de los archivos afectados y navegación en navegador. |
 | Plataforma | Rutas públicas en navegador. La entrada de la aplicación instalada conserva su redirección a `/app`. |
 
@@ -35,4 +36,5 @@ Incorporar el contexto académico en `/acerca-de` y añadir el enlace a la porta
 
 - Comprobar «Acerca de» con teclado, medir el enlace en 384 px, confirmar que ambos logos cargan y revisar claro/oscuro en 384 px y escritorio. Probar el enlace directo y el anterior.
 - Verificar que «Ingresar» y «Crear cuenta» sigan visibles y que las rutas de entrada instalada y pública pasen sus pruebas.
+- Ejecutar `npm audit` con y sin dependencias de desarrollo. Comprobar el renderizado de fórmulas en línea y en bloque.
 - Para retirar la página, revertir el commit del PR en este repositorio.

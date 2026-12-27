@@ -10,4 +10,5 @@
 
 - La compilación, el lint de los archivos modificados, las 49 pruebas del frontend y las 88 pruebas de gobernanza pasaron. El inventario registra 700 superficies.
 - En Edge, a 384 y 1280 px, se comprobó la navegación con teclado, el acceso sin sesión y la carga de los dos logos. Los créditos y los enlaces a la copia pública se verificaron en la página y la portada. Se revisaron ambos temas.
-- La auditoría de dependencias de producción de la versión de entrega detectó hallazgos en Axios, KaTeX, parse5 y React Router. El cambio de la página conserva el archivo de dependencias de la entrega.
+- La auditoría de npm registró cero vulnerabilidades en producción y en el conjunto completo de dependencias del frontend. Se actualizaron Axios a 1.23.0, KaTeX a 0.19.3, parse5 a 8.1.1 y React Router a 7.18.8.
+- Se verificó el renderizado de fórmulas en línea y en bloque con React Markdown y KaTeX. Las herramientas de desarrollo usan jsdom 27.4.0, Vite 8.4.6 y Vitest 4.1.12.

@@ -6,3 +6,4 @@
 - [X] T004 Dirigir los enlaces de código a este repositorio público y comprobar el destino en las pruebas de la página. (FR-002)
 - [X] T005 Verificar el acceso sin sesión, la navegación con teclado, los créditos y los logos. Documentar la validación en `quickstart.md`. (FR-001, FR-002, FR-003, FR-004, FR-005)
 - [X] T006 Registrar la ruta pública en el inventario y verificar la trazabilidad de la Spec 219.
+- [X] T007 Actualizar las dependencias del frontend en `package.json` y `package-lock.json`. Verificar la auditoría, la compilación, las fórmulas y las rutas públicas. (FR-001, FR-005)
