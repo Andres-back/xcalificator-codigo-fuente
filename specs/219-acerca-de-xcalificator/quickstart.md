@@ -13,3 +13,5 @@
 - La auditoría de npm registró cero vulnerabilidades en producción y en el conjunto completo de dependencias del frontend. Se actualizaron Axios a 1.23.0, KaTeX a 0.19.3, parse5 a 8.1.1 y React Router a 7.18.8.
 - Se verificó el renderizado de fórmulas en línea y en bloque con React Markdown y KaTeX. Las herramientas de desarrollo usan jsdom 27.4.0, Vite 8.4.6 y Vitest 4.1.12.
 - Con jsdom 27, la prueba móvil de calificaciones detectó que el nombre accesible del botón unía dos palabras. Se añadió el espacio entre la acción y «materia o evaluación». Pasaron las 13 pruebas de `CalificacionesWorkspace.mobile.test.tsx`.
+- La suite de frontend pasó las 1.735 pruebas. La prueba de matrícula de una cuenta existente espera la confirmación de la interfaz antes de comprobar el envío. Pasó tres veces en Edge.
+- La corrección de Pillow para CVE-2026-137940 se verificó en la compilación de Docker y en las dos pruebas de `test_pillow_security.py`. La auditoría de PyPI cubrió los paquetes publicados. La revisión de Pillow 13.1.0.dev0 se verificó por commit, SHA-256 y prueba de regresión.
