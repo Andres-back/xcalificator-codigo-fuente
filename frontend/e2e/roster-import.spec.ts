@@ -128,6 +128,7 @@ test('reutiliza una cuenta verificada en otra materia', async ({ page }) => {
   expect(await page.getByRole('textbox', { name: 'Buscar estudiantes existentes' }).evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: /Matricular 1/ }).click();
+  await expect(page.getByText('1 estudiantes añadidos')).toBeVisible();
   expect(state.enrolled()).toBe(true);
 });
 

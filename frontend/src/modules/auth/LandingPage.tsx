@@ -1,4 +1,4 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { isInstalledApp } from '@/lib/installedApp';
 import {
   ArrowRight,
@@ -8,10 +8,11 @@ import {
   Sparkles,
   UsersRound,
 } from 'lucide-react';
-import { ThemeToggle } from '@/components/ui';
 import { routes } from '@/config/routes';
+import { SITE_IDENTITY } from '@/config/seo';
 import { LegalFooter } from '@/components/legal/LegalFooter';
 import { HomeScreenShortcut } from '@/components/install/HomeScreenShortcut';
+import { PublicSiteHeader } from './PublicSiteHeader';
 
 const benefits = [
   {
@@ -38,29 +39,12 @@ const steps = [
 ];
 
 export function LandingPage() {
+  const { hash, search } = useLocation();
+  if (hash === '#acerca-de') return <Navigate to={{ pathname: routes.about, search }} replace />;
   if (isInstalledApp()) return <Navigate to={routes.app} replace />;
   return (
     <div className="min-h-dvh overflow-hidden bg-surface text-fg">
-      <header className="relative z-20 border-b border-border/80 bg-surface/90 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link to={routes.home} className="focus-ring flex items-center gap-3 rounded-xl" aria-label="XCalificator, inicio">
-            <img src="/branding/logo-mark.webp" alt="" className="h-11 w-11 rounded-xl object-contain" />
-            <div className="hidden sm:block">
-              <p className="font-display text-lg font-extrabold leading-none">XCalificator</p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Plataforma educativa abierta</p>
-            </div>
-          </Link>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Link to={routes.login} className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-border px-3 text-xs font-bold transition hover:bg-surface-2 sm:px-4 sm:text-sm">
-              Ingresar
-            </Link>
-            <Link to={routes.register} className="focus-ring inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand-600 px-3 text-xs font-bold text-white shadow-sm transition hover:bg-brand-700 sm:gap-2 sm:px-4 sm:text-sm">
-              Crear cuenta <ArrowRight className="hidden h-4 w-4 sm:block" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <PublicSiteHeader />
 
       <main>
         <section className="relative isolate">
@@ -81,7 +65,7 @@ export function LandingPage() {
                 <Link to={routes.register} className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 text-sm font-extrabold text-white shadow-lg shadow-brand-600/20 transition hover:-translate-y-0.5 hover:bg-brand-700">
                   Quiero probar XCalificator <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a href="https://github.com/Andres-back/Calificator" target="_blank" rel="noreferrer" className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-surface/80 px-6 text-sm font-bold transition hover:bg-surface-2">
+                <a href={SITE_IDENTITY.repositoryUrl} target="_blank" rel="noreferrer" className="focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-surface/80 px-6 text-sm font-bold transition hover:bg-surface-2">
                   <Github className="h-4 w-4" /> Ver código en GitHub
                 </a>
               </div>
@@ -168,7 +152,7 @@ export function LandingPage() {
       <footer className="border-t border-border py-5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-center text-sm text-muted sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <p>© 2026 XCalificator · Proyecto educativo de código abierto.</p>
-          <a href="https://github.com/Andres-back/Calificator" target="_blank" rel="noreferrer" className="focus-ring inline-flex items-center gap-2 rounded-lg font-semibold hover:text-fg"><Github className="h-4 w-4" /> GitHub</a>
+          <a href={SITE_IDENTITY.repositoryUrl} target="_blank" rel="noreferrer" className="focus-ring inline-flex items-center gap-2 rounded-lg font-semibold hover:text-fg"><Github className="h-4 w-4" /> GitHub</a>
         </div>
         <LegalFooter className="mt-4 border-t-0 py-0" compact />
       </footer>

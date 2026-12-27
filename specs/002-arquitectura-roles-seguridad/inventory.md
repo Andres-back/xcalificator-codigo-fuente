@@ -20,8 +20,8 @@
 | frontend_route | `/app/403` | authenticated | covered | `frontend/src/config/routes.ts:23` |
 | frontend_route | `/app/404` | authenticated | covered | `frontend/src/config/routes.ts:24` |
 | frontend_route | `/app/admin/correo` | admin | covered | `frontend/src/config/routes.ts:68` |
-| frontend_route | `/app/cambiar-clave-inicial` | authenticated | covered | `frontend/src/config/routes.ts:18` |
-| frontend_route | `/devolucion` | ambiguous | covered | `frontend/src/router.tsx:59` |
+| frontend_route | `/app/cambiar-clave-inicial` | authenticated | covered | `frontend/src/config/routes.ts:19` |
+| frontend_route | `/devolucion` | ambiguous | covered | `frontend/src/router.tsx:60` |
 | frontend_route | `/registro` | public | covered | `frontend/src/config/routes.ts:10` |
 | frontend_call | `POST:/captura-texto` | ambiguous | covered | `frontend/src/components/capture/textCapture.ts:25` |
 | integration | `cloudflare` | system | covered | `backend/app/core/config.py:1` |

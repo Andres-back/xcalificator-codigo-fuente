@@ -8,7 +8,7 @@ from .sources import SourceReader
 ROUTE_PATTERN = re.compile(r"\bpath\s*:\s*(['\"`])([^'\"`]+)\1")
 CONFIG_ROUTE_PATTERN = re.compile(
     r"\b\w+\s*:\s*(?:\([^)]*\)\s*=>\s*)?(['\"`])"
-    r"(/(?:app|login|registro|privacidad|terminos|cookies|aviso-privacidad|piloto)[^'\"`]*|/)\1",
+    r"(/(?:app|acerca-de|login|registro|privacidad|terminos|cookies|aviso-privacidad|piloto)[^'\"`]*|/)\1",
     re.S,
 )
 CALL_PATTERN = re.compile(r"\bapi\.(get|post|put|patch|delete)(?:<[^;()]*?>)?\s*\(\s*(['\"`])(.+?)\2", re.S)
@@ -33,6 +33,7 @@ def _roles_from_context(context: str, path: str) -> tuple[list[str], list[str]]:
             return roles, ["RequireRole"]
     if path in {
         "/",
+        "/acerca-de",
         "/login",
         "/registro",
         "/privacidad",

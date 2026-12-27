@@ -12,6 +12,7 @@ import { ForbiddenPage } from '@/pages/ForbiddenPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 const LandingPage = lazy(() => import('@/modules/auth/LandingPage').then((m) => ({ default: m.LandingPage })));
+const AboutPage = lazy(() => import('@/modules/auth/AboutPage').then((m) => ({ default: m.AboutPage })));
 const LoginPage = lazy(() => import('@/modules/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('@/modules/auth/RegisterPage').then((m) => ({ default: m.RegisterPage })));
 const RequestPasswordResetPage = lazy(() => import('@/modules/auth/RequestPasswordResetPage').then((m) => ({ default: m.RequestPasswordResetPage })));
@@ -62,6 +63,7 @@ export const router = createBrowserRouter([
   errorElement: <RouterErrorBoundary />,
   children: [
   { path: routes.home, element: lazyPage(<LandingPage />), errorElement: <RouterErrorBoundary /> },
+  { path: routes.about, element: lazyPage(<AboutPage />), errorElement: <RouterErrorBoundary /> },
   { path: routes.login, element: lazyPage(<LoginPage />), errorElement: <RouterErrorBoundary /> },
   { path: routes.register, element: lazyPage(<RegisterPage />), errorElement: <RouterErrorBoundary /> },
   { path: routes.requestPasswordReset, element: lazyPage(<RequestPasswordResetPage />), errorElement: <RouterErrorBoundary /> },

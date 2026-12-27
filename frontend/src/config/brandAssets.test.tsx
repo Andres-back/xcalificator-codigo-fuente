@@ -15,7 +15,7 @@ describe('177 identidad visual', () => {
     expect(statSync(asset(name)).size).toBeLessThan(60 * 1024);
   });
 
-  it.each(['components/layout/Sidebar.tsx', 'modules/auth/LandingPage.tsx', 'modules/auth/LoginPage.tsx', 'modules/auth/RegisterPage.tsx'])('%s muestra el isotipo y no el logotipo encogido', (path) => {
+  it.each(['components/layout/Sidebar.tsx', 'modules/auth/PublicSiteHeader.tsx', 'modules/auth/LoginPage.tsx', 'modules/auth/RegisterPage.tsx'])('%s muestra el isotipo y no el logotipo encogido', (path) => {
     expect(source(path)).toContain('/branding/logo-mark.webp');
     expect(source(path)).not.toContain('/branding/logo-full.webp');
   });

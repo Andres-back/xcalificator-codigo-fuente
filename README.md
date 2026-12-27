@@ -3,6 +3,16 @@
 **Institución Educativa San Agustín — Mocoa, Putumayo**  
 *Sistema de gestión docente, evaluación asistida por IA y generación de contenido pedagógico*
 
+## Acerca de XCalificator
+
+XCalificator es un trabajo de grado de Ingeniería de Sistemas de la [Institución Universitaria del Putumayo](https://itp.edu.co/ITP2022/), vinculado al [Grupo de Investigación VirtuaLab](https://virtualabitp.wordpress.com/).
+
+**Autores** · Daniel Felipe Mora Rosas y Samir Andrés Ardila
+
+**Asesor del trabajo de grado** · Jhoni Ricardo Cerón Chaves
+
+La página «Acerca de» de la aplicación está en `/acerca-de`. Presenta el propósito del proyecto y su contexto académico. La [versión original entregada con la tesis](https://github.com/Andres-back/xcalificator-codigo-fuente/tree/f0b2fc4a4124cc7ce182fbc8c09d155991025d03) se conserva en el commit `f0b2fc4`.
+
 ---
 
 ## 📌 Objetivo General

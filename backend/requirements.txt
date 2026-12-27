@@ -24,7 +24,8 @@ openai==1.59.6
 celery[redis]==5.4.0
 kombu==5.4.2
 # File & image processing
-Pillow==13.0.0
+# CVE-2026-137940. Usar la revisión corregida hasta que se publique Pillow 13.1.0.
+Pillow @ https://codeload.github.com/python-pillow/Pillow/tar.gz/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08#sha256=df52016021bf423b62e56a09d5feb303d3ff429c320df4b2dbe7dff6bff25e05
 opencv-python-headless==4.13.0.92
 numpy==2.4.6
 aiofiles==24.1.0

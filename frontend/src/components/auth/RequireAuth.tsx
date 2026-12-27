@@ -8,6 +8,8 @@ import { isFeedbackSurface } from '@/modules/feedback_sharing/privacy';
 
 const PUBLIC_PATHS = new Set([
   routes.home,
+  routes.about,
+  `${routes.about}/`,
   routes.login,
   routes.register,
   routes.requestPasswordReset,
