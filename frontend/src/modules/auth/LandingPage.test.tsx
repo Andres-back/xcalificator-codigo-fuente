@@ -23,6 +23,8 @@ describe('LandingPage', () => {
     render(<MemoryRouter><LandingPage /></MemoryRouter>);
 
     expect(screen.getByText(/Código abierto · buscamos docentes/i)).toBeInTheDocument();
+    const homeLink = screen.getByRole('link', { name: 'XCalificator, inicio' });
+    expect(homeLink.querySelector('img')).toHaveAttribute('src', '/branding/logo-mark.webp');
     expect(screen.getByRole('link', { name: /Crear cuenta/i })).toHaveAttribute('href', '/registro');
     const loginLink = screen.getByRole('banner').querySelector('a[href="/login"]');
     expect(loginLink).toHaveTextContent('Ingresar');
