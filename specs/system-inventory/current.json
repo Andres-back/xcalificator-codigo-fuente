@@ -653,7 +653,7 @@
     }
   ],
   "schema_version": 1,
-  "source_digest": "9153076e14f9c2bd4af8be491c45709945e1229c954b08ee335fdf7fc45f767f",
+  "source_digest": "183524015660a28b9578f90d146671bf8f806b4613f81d2ffc87d5a3dac3d003",
   "surfaces": [
     {
       "actors": [
@@ -25279,6 +25279,12 @@
           "reference": "/",
           "status": "direct",
           "test_path": "backend/tests/unit/test_photo_grading_persistence.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/",
+          "status": "direct",
+          "test_path": "backend/tests/unit/test_pillow_security.py"
         },
         {
           "level": "unit",

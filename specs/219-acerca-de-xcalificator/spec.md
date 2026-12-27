@@ -27,6 +27,7 @@ Como visitante de XCalificator, quiero saber por qué se creó la plataforma, cu
 - **FR-003**. La página y el README acreditan a Daniel Felipe Mora Rosas y Samir Andrés Ardila como autores y a Jhoni Ricardo Cerón Chaves como asesor del trabajo de grado.
 - **FR-004**. La sección y su enlace se pueden consultar con teclado y en escritorio o celular, con el tema claro u oscuro.
 - **FR-005**. La portada reserva el contexto académico y los créditos para la nueva página. Los visitantes que abran `/#acerca-de` llegan a `/acerca-de`.
+- **FR-006**. La entrega incluye la corrección oficial de Pillow para CVE-2026-137940. La compilación verifica la integridad del código fuente y las pruebas comprueban el procesamiento de imágenes y la corrección junto a la auditoría de dependencias.
 
 ## Criterios de éxito
 
