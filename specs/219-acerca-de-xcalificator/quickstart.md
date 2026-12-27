@@ -12,3 +12,4 @@
 - En Edge, a 384 y 1280 px, se comprobó la navegación con teclado, el acceso sin sesión y la carga de los dos logos. Los créditos y los enlaces a la copia pública se verificaron en la página y la portada. Se revisaron ambos temas.
 - La auditoría de npm registró cero vulnerabilidades en producción y en el conjunto completo de dependencias del frontend. Se actualizaron Axios a 1.23.0, KaTeX a 0.19.3, parse5 a 8.1.1 y React Router a 7.18.8.
 - Se verificó el renderizado de fórmulas en línea y en bloque con React Markdown y KaTeX. Las herramientas de desarrollo usan jsdom 27.4.0, Vite 8.4.6 y Vitest 4.1.12.
+- Con jsdom 27, la prueba móvil de calificaciones detectó que el nombre accesible del botón unía dos palabras. Se añadió el espacio entre la acción y «materia o evaluación». Pasaron las 13 pruebas de `CalificacionesWorkspace.mobile.test.tsx`.

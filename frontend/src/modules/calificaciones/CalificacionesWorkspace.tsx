@@ -170,7 +170,7 @@ export function MobileReviewContext({
           </>}
         </span>
         <span className="flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 dark:text-brand-200">
-          {open ? 'Ocultar' : compactContext ? '' : 'Cambiar'}
+          {open ? 'Ocultar ' : compactContext ? '' : 'Cambiar '}
           <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} aria-hidden="true" />
           <span className="sr-only"> materia o evaluación</span>
         </span>

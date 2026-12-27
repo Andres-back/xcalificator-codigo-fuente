@@ -1,6 +1,6 @@
 # Especificación de la página «Acerca de»
 
-**Rama** `codex/219-acerca-de-xcalificator` · **Creada** 2026-12-27 · **Estado** En revisión · **Issue** [#1](https://github.com/Andres-back/xcalificator-codigo-fuente/issues/1)
+**Rama** `codex/219-acerca-de-xcalificator` · **Creada** 2026-12-27 · **Estado** Aprobada · **Issue** [#1](https://github.com/Andres-back/xcalificator-codigo-fuente/issues/1)
 
 ## Escenarios de usuario y pruebas
 
