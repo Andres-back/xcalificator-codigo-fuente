@@ -210,6 +210,7 @@ ALL_SPECS = {
     "216-pie-legal-ingreso",
     "217-editar-hojas-facil",
     "218-datos-personales-repo",
+    "219-acerca-de-xcalificator",
 }
 OWNED_SPECS = {
     name
@@ -218,6 +219,7 @@ OWNED_SPECS = {
     or name.startswith("021-")
     or name.startswith("029-")
     or name.startswith("067-")
+    or name == "219-acerca-de-xcalificator"
 }
 
 

@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { routes } from '@/config/routes';
+import { AboutPage } from './AboutPage';
 import { LandingPage } from './LandingPage';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -26,6 +28,31 @@ describe('LandingPage', () => {
     expect(loginLink).toHaveTextContent('Ingresar');
     expect(loginLink).not.toHaveClass('hidden');
     expect(screen.getByRole('button', { name: 'Añadir al inicio' })).toBeInTheDocument();
+  });
+  it('ofrece una página independiente y permite volver al inicio', async () => {
+    render(<MemoryRouter><Routes>
+      <Route path={routes.home} element={<LandingPage />} />
+      <Route path={routes.about} element={<AboutPage />} />
+    </Routes></MemoryRouter>);
+
+    const aboutLink = screen.getByRole('link', { name: 'Acerca de' });
+    expect(aboutLink).toHaveAttribute('href', routes.about);
+    expect(screen.queryByText('Daniel Felipe Mora Rosas')).not.toBeInTheDocument();
+
+    fireEvent.click(aboutLink);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Acerca de XCalificator' })).toHaveFocus();
+    expect(screen.getByRole('link', { name: 'Acerca de' })).toHaveAttribute('aria-current', 'page');
+
+    fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+    expect(await screen.findByRole('heading', { level: 1, name: /Evalúa mejor/i })).toBeInTheDocument();
+  });
+  it('redirige el enlace compartido anteriormente a la página independiente', async () => {
+    render(<MemoryRouter initialEntries={['/#acerca-de']}><Routes>
+      <Route path={routes.home} element={<LandingPage />} />
+      <Route path={routes.about} element={<AboutPage />} />
+    </Routes></MemoryRouter>);
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Acerca de XCalificator' })).toBeInTheDocument();
   });
   it('198 ilustra los beneficios y la invitación a docentes con imágenes decorativas', () => {
     const { container } = render(<MemoryRouter><LandingPage /></MemoryRouter>);

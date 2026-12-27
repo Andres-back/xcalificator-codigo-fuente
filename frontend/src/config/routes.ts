@@ -15,8 +15,8 @@ export const routes = {
   cookies: '/cookies',
   privacyNotice: '/aviso-privacidad',
   pilotInformation: '/piloto',
+  about: '/acerca-de',
   initialPassword: '/app/cambiar-clave-inicial',
-
   /* ── Genéricas protegidas ── */
   app: '/app',
   profile: '/app/perfil',

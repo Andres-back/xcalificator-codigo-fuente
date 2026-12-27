@@ -52,6 +52,8 @@ describe('auth bootstrap', () => {
     expect(screen.getByText('Validated entry')).toBeInTheDocument();
   });
   it.each([
+    routes.about,
+    `${routes.about}/`,
     routes.login,
     routes.privacy,
     routes.terms,

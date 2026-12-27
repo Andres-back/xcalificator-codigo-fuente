@@ -54,6 +54,16 @@ describe('RouteMetadata', () => {
     expect(document.head.innerHTML).not.toContain('secreto');
   });
 
+  it('identifies the independent About page with its own public URL', async () => {
+    render(<MemoryRouter initialEntries={['/acerca-de/']}><RouteMetadata /></MemoryRouter>);
+
+    await waitFor(() => expect(document.title).toBe('Acerca de · XCalificator'));
+    expect(meta('meta[name="robots"]')?.content).toBe('index, follow');
+    expect(document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
+      'https://xcalificator.daimuz.com/acerca-de',
+    );
+  });
+
   it.each([
     ['/login', 'Ingresar · XCalificator'],
     ['/registro', 'Crear cuenta · XCalificator'],

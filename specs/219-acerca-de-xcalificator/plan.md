@@ -1,0 +1,38 @@
+# Plan para el «Acerca de» de XCalificator
+
+**Rama** `codex/219-acerca-de-xcalificator` · **Fecha** 2026-12-27 · **Spec** [spec.md](./spec.md) · **Issue** [#1](https://github.com/Andres-back/xcalificator-codigo-fuente/issues/1)
+
+## Resumen
+
+Incorporar el contexto académico en `/acerca-de` y añadir el enlace a la portada. La página incluye propósito, logos, descripciones institucionales y créditos por rol. El enlace anterior redirige a la página nueva.
+
+## Contexto técnico
+
+| Área | Implementación |
+| --- | --- |
+| Interfaz | React, TypeScript y clases de Tailwind existentes en la portada. |
+| Recursos | Dos PNG con dimensiones y texto alternativo, servidos por la misma aplicación y cargados al acercarse a la sección. |
+| Persistencia | Contenido estático del frontend. |
+| Pruebas | Prueba de regresión en Vitest, compilación, lint de los archivos afectados y navegación en navegador. |
+| Plataforma | Rutas públicas en navegador. La entrada de la aplicación instalada conserva su redirección a `/app`. |
+
+## Verificación de la constitución
+
+- Roles y datos. La sección es pública y contiene únicamente créditos académicos solicitados e información institucional pública.
+- Integridad. La intervención se limita a la presentación de la portada. La revisión docente y la publicación de calificaciones conservan su flujo.
+- Accesibilidad. Encabezado compartido, secciones con nombre, foco inicial en el título de la página nueva y logos sobre fondo blanco.
+- Gobernanza. Issue, rama `codex/`, revisión de especificación y plan, pruebas y PR antes de integrar en `main`.
+
+## Estructura del proyecto
+
+- `frontend/src/modules/auth/AboutPage.tsx` contiene la página y `PublicSiteHeader.tsx` comparte la navegación con la portada.
+- `frontend/src/modules/auth/LandingPage.tsx` redirige el ancla anterior. El router, el arranque de sesión y los metadatos reconocen la nueva ruta pública. Los enlaces al código usan la URL pública definida en `frontend/src/config/seo.ts`.
+- `frontend/public/branding/` contiene los dos logos.
+- Las pruebas de portada, página independiente, arranque de sesión y metadatos cubren la navegación y el contenido público.
+- `specs/README.md` y `tests/spec_governance/test_spec_baseline.py` incorporan la especificación al índice y a la línea base.
+
+## Validación visual y reversión
+
+- Comprobar «Acerca de» con teclado, medir el enlace en 384 px, confirmar que ambos logos cargan y revisar claro/oscuro en 384 px y escritorio. Probar el enlace directo y el anterior.
+- Verificar que «Ingresar» y «Crear cuenta» sigan visibles y que las rutas de entrada instalada y pública pasen sus pruebas.
+- Para retirar la página, revertir el commit del PR en este repositorio.

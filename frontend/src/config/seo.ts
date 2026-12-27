@@ -1,5 +1,8 @@
+import { routes } from './routes';
+
 export const SITE_IDENTITY = {
   name: 'XCalificator',
+  repositoryUrl: 'https://github.com/Andres-back/xcalificator-codigo-fuente',
   canonicalOrigin: 'https://xcalificator.daimuz.com',
   publicDescription:
     'Plataforma educativa de código abierto que asiste a docentes con IA y mantiene la decisión final en manos del profesor.',
@@ -92,6 +95,14 @@ const privateFamilies: Array<{ prefix: string; title: string }> = [
 export function resolvePageMetadata(pathname: string): PageMetadata {
   const normalizedPath = pathname.split(/[?#]/, 1)[0] || '/';
   if (normalizedPath === '/') return PUBLIC_HOME;
+  if (normalizedPath === routes.about || normalizedPath === `${routes.about}/`) {
+    return {
+      title: brandedTitle('Acerca de'),
+      description: 'Conoce el trabajo de grado de XCalificator, sus autores y su vínculo con UniPutumayo y VirtuaLab.',
+      indexing: 'index, follow',
+      canonical: `${SITE_IDENTITY.canonicalOrigin}${routes.about}`,
+    };
+  }
 
   const publicLegalTitle = exactPublicLegalRoutes.get(normalizedPath);
   if (publicLegalTitle) {

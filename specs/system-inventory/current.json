@@ -1,18 +1,18 @@
 {
   "counts": {
     "by_coverage": {
-      "covered": 606,
+      "covered": 607,
       "missing": 93
     },
     "by_kind": {
       "endpoint": 332,
       "frontend_call": 223,
-      "frontend_route": 39,
+      "frontend_route": 40,
       "integration": 7,
       "job": 28,
       "table": 70
     },
-    "total": 699
+    "total": 700
   },
   "exceptions": [],
   "findings": [
@@ -653,7 +653,7 @@
     }
   ],
   "schema_version": 1,
-  "source_digest": "6cb7c525f03f42895691a75a73335d6ba3bf37220e7d015b21a86a8e266864d0",
+  "source_digest": "3cac620ba31bb0a619b7c13636fc97980d3036c8ce48f010dfe7b7992c4e5bb1",
   "surfaces": [
     {
       "actors": [
@@ -26178,6 +26178,12 @@
           "level": "unit",
           "reference": "/",
           "status": "direct",
+          "test_path": "frontend/src/modules/auth/AboutPage.test.tsx"
+        },
+        {
+          "level": "unit",
+          "reference": "/",
+          "status": "direct",
           "test_path": "frontend/src/modules/auth/InitialPasswordPage.test.tsx"
         },
         {
@@ -27217,6 +27223,135 @@
           "reference": "/",
           "status": "direct",
           "test_path": "frontend/src/test/setup.ts"
+        }
+      ]
+    },
+    {
+      "actors": [
+        "public"
+      ],
+      "authorization": [],
+      "consumers": [],
+      "coverage": "covered",
+      "details": {
+        "registered": true,
+        "view": "@/modules/auth/AboutPage"
+      },
+      "id": "frontend:/acerca-de",
+      "kind": "frontend_route",
+      "owner_spec": "219-acerca-de-xcalificator",
+      "signature": "/acerca-de",
+      "source_line": 18,
+      "source_path": "frontend/src/config/routes.ts",
+      "states": [],
+      "tests": [
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_admin_mail_config.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_ai_api_configuration.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_ai_configuration_api.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_ai_configuration_concurrency.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_ai_configuration_migration.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_ai_configuration_secret_safety.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/integration/test_ai_job_configuration_snapshot.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/unit/test_ai_configuration_resolver.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/unit/test_mail_configuration.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/unit/test_nginx_security_config.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/unit/test_production_config.py"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "backend/tests/unit/test_worker_ai_config.py"
+        },
+        {
+          "level": "e2e",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "frontend/e2e/accessibility/teacher-ai-configuration.a11y.spec.ts"
+        },
+        {
+          "level": "e2e",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "frontend/e2e/teacher-ai-configuration.spec.ts"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "direct",
+          "test_path": "frontend/src/components/seo/RouteMetadata.test.tsx"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "frontend/src/modules/admin/AdminAIConfigPage.test.tsx"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "direct",
+          "test_path": "frontend/src/modules/auth/AboutPage.test.tsx"
+        },
+        {
+          "level": "unit",
+          "reference": "/acerca-de",
+          "status": "domain",
+          "test_path": "frontend/src/modules/profesor_ai/TeacherAIConfigPage.test.tsx"
         }
       ]
     },
@@ -29274,7 +29409,7 @@
       "kind": "frontend_route",
       "owner_spec": "002-arquitectura-roles-seguridad",
       "signature": "/app/cambiar-clave-inicial",
-      "source_line": 18,
+      "source_line": 19,
       "source_path": "frontend/src/config/routes.ts",
       "states": [],
       "tests": [
@@ -32603,7 +32738,7 @@
       "kind": "frontend_route",
       "owner_spec": "002-arquitectura-roles-seguridad",
       "signature": "/devolucion",
-      "source_line": 59,
+      "source_line": 60,
       "source_path": "frontend/src/router.tsx",
       "states": [],
       "tests": [

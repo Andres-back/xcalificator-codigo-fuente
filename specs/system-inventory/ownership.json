@@ -17,6 +17,7 @@
     {"spec":"005-evaluaciones","priority":80,"source_patterns":["backend/app/modules/evaluaciones/visual_*.py","backend/app/modules/evaluaciones/grading_visual_context.py","frontend/src/modules/evaluaciones/visualApi.ts","frontend/src/modules/evaluaciones/components/QuestionVisualEditor.tsx"],"consumers":["101-digitalizacion-visual-completa"]},
     {"spec":"012-ia-jobs-produccion","priority":80,"source_patterns":["backend/app/workers/tasks_evaluation_visuals.py"],"consumers":["101-digitalizacion-visual-completa"]},
     {"spec":"067-privacidad-legal","priority":95,"kinds":["frontend_route"],"signature_patterns":["/privacidad","/terminos","/cookies","/aviso-privacidad","/piloto"]},
+    {"spec":"219-acerca-de-xcalificator","priority":95,"kinds":["frontend_route"],"signature_patterns":["/acerca-de"]},
     {"spec":"067-privacidad-legal","priority":95,"kinds":["table"],"signature_patterns":["legal_acceptances"]},
     {"spec":"067-privacidad-legal","priority":90,"source_patterns":["backend/app/modules/legal/**","frontend/src/modules/legal/**","frontend/src/components/legal/**"]},
     {"spec":"029-roles-permisos-modulares","priority":90,"kinds":["frontend_route","frontend_call","endpoint"],"signature_patterns":["*/admin/authorization*","*/admin/roles*","*/admin/users*","*/users/me/authorization","/app/admin/roles","/app/admin/usuarios"]},
