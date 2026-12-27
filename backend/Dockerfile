@@ -7,7 +7,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+RUN C_INCLUDE_PATH="/usr/include/$(gcc -print-multiarch)" \
+    pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
 FROM python:3.11-slim@sha256:a3ab0b966bc4e91546a033e22093cb840908979487a9fc0e6e38295747e49ac0 AS base
 
@@ -21,7 +22,7 @@ WORKDIR /app
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        libglib2.0-0 libjpeg62-turbo libwebp7 libtiff6 libopenjp2-7 liblcms2-2 \
+        libglib2.0-0 libjpeg62-turbo libwebp7 libwebpdemux2 libwebpmux3 libtiff6 libopenjp2-7 liblcms2-2 \
         libpango-1.0-0 \
         libpangocairo-1.0-0 \
         libgdk-pixbuf-2.0-0 \
